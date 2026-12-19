@@ -2,17 +2,11 @@
 
 A Java MVC console application for user registration, login, and group expense management (Advanced Programming coursework).
 
-یک برنامه کنسولی جاوا با معماری MVC برای ثبت‌نام، ورود و مدیریت گروه‌ها و هزینه‌ها (تمرین درس برنامه‌سازی پیشرفته).
-
 ![Java 21+](https://img.shields.io/badge/Java-21+-ED8B00?logo=openjdk&logoColor=white)
 ![Architecture](https://img.shields.io/badge/Architecture-MVC-4A90E2)
 ![Interface](https://img.shields.io/badge/Interface-CLI-555555)
 
-[English](#english) · [فارسی](#persian)
-
 ---
-
-<a id="english"></a>
 
 ## English
 
@@ -85,93 +79,6 @@ java -cp out Main
 ### Credits
 
 - Created by [@sadranosaurusrex](https://github.com/sadranosaurusrex) as an Advanced Programming assignment.
-
----
-
-<a id="persian"></a>
-<div dir="rtl">
-
-## فارسی
-
-### معرفی
-
-`tamrin0101AP` یک برنامه کنسولی جاوا بر پایه الگوی **Model–View–Controller (MVC)** است که گردش‌کار چندمنویی برای ثبت‌نام، ورود، مدیریت گروه‌ها و ثبت هزینه‌ها را با اعتبارسنجی دستورات و ورودی‌ها از طریق Regex پیاده‌سازی می‌کند.
-
-### ویژگی‌ها و قابلیت‌ها
-
-- **چرخه منوهای خط فرمان** — نقطه ورود `Main.java` با فراخوانی `new AppView().run()` جابه‌جایی بین `SignupMenu`، `LoginMenu`، `Dashboard`، `ProfileMenu` و `ExitMenu` را بر اساس Enum `Menu` مدیریت می‌کند.
-- **اعتبارسنجی ثبت‌نام (`SignUpMenuController`)** — بررسی Regex برای نام کاربری (۴ تا ۱۰ کاراکتر)، رمز عبور (۶ تا ۱۲ کاراکتر شامل حرف کوچک، بزرگ، عدد و کاراکتر ویژه)، ایمیل (`.com`/`.org`/`.net`/`.edu`)، نام و یکتا بودن نام کاربری در `App.users`.
-- **احراز هویت (`LoginMenuController`)** — ورود کاربر، انتقال به منوی ثبت‌نام و متد بازیابی رمز عبور.
-- **گروه‌ها و هزینه‌ها (`DashboardController` و `models/`)** — نگهداری داده‌ها در حافظه داخل `App` (`users`، `groups`، `expenses`)، ساخت گروه با نوع‌های `Home`، `Trip`، `Zan-o-Bache` و `Other `، نمایش گروه‌های کاربر و مدل‌های `Expense`، `Currency` و `GroupType`.
-- **خروجی ساختاریافته کنترلرها** — کنترلرها به‌جای ورودی/خروجی مستقیم در کنسول، شیء `models.Result(boolean, String)` برمی‌گردانند.
-
-> **محدودیت‌های شناخته‌شده در کد فعلی**:
-> - کلاس `ProfileMenuController` در حال حاضر یک اسکلت خالی است.
-> - در متد `LoginMenuController.ForgetPassword` به‌اشتباه `user.getPassword().equals(email)` به‌جای مقایسه ایمیل بررسی می‌شود.
-> - در `DashboardController.validGroupType` رشته `"Other "` با فاصله انتهایی چک می‌شود و متد `addUser` پس از بررسی، کاربر را واقعاً به لیست گروه اضافه نمی‌کند.
-
-### ساختار پروژه
-
-<div dir="ltr">
-
-```text
-tamrin0101AP/
-├── Main.java
-├── AP.iml
-├── controllers/
-│   ├── DashboardController.java
-│   ├── LoginMenuController.java
-│   ├── ProfileMenuController.java    # اسکلت خالی
-│   └── SignUpMenuController.java
-├── models/
-│   ├── App.java
-│   ├── Expense.java
-│   ├── Group.java
-│   ├── Result.java
-│   ├── User.java
-│   └── enums/
-│       ├── Command.java
-│       ├── Currency.java
-│       ├── DashboardCommands.java
-│       ├── GroupType.java
-│       ├── LoginMenuCommands.java
-│       ├── Menu.java
-│       ├── ProfileMenuCommands.java
-│       └── SignUpMenuCommands.java
-└── views/
-    ├── AppMenu.java
-    ├── AppView.java
-    ├── Dashboard.java
-    ├── ExitMenu.java
-    ├── LoginMenu.java
-    ├── ProfileMenu.java
-    └── SignUpMenu.java
-```
-
-</div>
-
-### پیش‌نیازها و اجرا
-
-- **JDK 21+** (متد `DashboardController.addUser` از `List.getLast()` در جاوا ۲۱ استفاده می‌کند)
-- بدون Gradle یا Maven؛ پیکربندی‌شده به‌عنوان ماژول IntelliJ IDEA (`AP.iml`).
-
-<div dir="ltr">
-
-```bash
-# کامپایل همه فایل‌های جاوا در پوشه out/
-javac -d out Main.java controllers/*.java models/*.java models/enums/*.java views/*.java
-
-# اجرای برنامه کنسولی
-java -cp out Main
-```
-
-</div>
-
-### سازندگان
-
-- ساخته‌شده توسط [@sadranosaurusrex](https://github.com/sadranosaurusrex) به‌عنوان تمرین درس برنامه‌سازی پیشرفته.
-
-</div>
 
 ---
 
